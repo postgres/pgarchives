@@ -607,7 +607,7 @@ def message(request, msgid):
         'parent': parent,
         'lists': lists,
         'nextprev': nextprev,
-        'og': {
+        'og': None if m.hiddenstatus is not None else {
             'url': 'message-id/{}'.format(quote(m.messageid)),
             'author': m.from_name_only(),
             'time': m.date,
@@ -645,7 +645,7 @@ def message_flat(request, msgid):
         'allmsg': allmsg,
         'lists': lists,
         'isfirst': isfirst,
-        'og': {
+        'og': None if m.hiddenstatus is not None else {
             'url': 'message-id/flat/{}'.format(quote(msg.messageid)),
             'author': msg.from_name_only(),
             'time': msg.date,
