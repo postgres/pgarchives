@@ -645,7 +645,7 @@ def message_flat(request, msgid):
         'allmsg': allmsg,
         'lists': lists,
         'isfirst': isfirst,
-        'og': {
+        'og': None if msg.hiddenstatus is not None else {
             'url': 'message-id/flat/{}'.format(quote(msg.messageid)),
             'author': msg.from_name_only(),
             'time': msg.date,
